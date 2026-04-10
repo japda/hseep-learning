@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSEEP 桌上演習學習指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a5c8f;
+    --primary-light: #e8f2fa;
+    --primary-mid: #3a7db5;
+    --accent: #e07b39;
+    --accent-light: #fdf0e6;
+    --success: #2a7a4b;
+    --success-light: #e8f5ee;
+    --warning: #b87a10;
+    --warning-light: #fef8e7;
+    --danger: #b83232;
+    --danger-light: #fdeaea;
+    --purple: #5a3d9e;
+    --purple-light: #f0ecfb;
+    --teal: #1a7a6a;
+    --teal-light: #e5f5f2;
+    --gray-100: #f5f6f8;
+    --gray-200: #e8eaee;
+    --gray-300: #c8cdd6;
+    --gray-600: #5a6272;
+    --gray-800: #2c3242;
+    --text: #1e2533;
+    --text-muted: #5a6272;
+    --border: #dde1e9;
+    --white: #ffffff;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(30,37,51,0.08);
+    --shadow-sm: 0 1px 4px rgba(30,37,51,0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: #f0f4f9;
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── TOP NAV ── */
+  #topnav {
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 2rem;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  #topnav .logo {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  #topnav .logo span { color: #f9c74f; }
+  #topnav nav {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  #topnav nav a {
+    color: rgba(255,255,255,0.82);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  #topnav nav a:hover, #topnav nav a.active {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+  }
+
+  /* ── LAYOUT ── */
+  .page { display: none; padding: 2rem 1.5rem; max-width: 960px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #1a5c8f 0%, #2a7db5 60%, #3898d0 100%);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    color: white;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -60px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero h1 { font-size: 26px; font-weight: 700; margin-bottom: 0.5rem; }
+  .hero p { font-size: 14px; opacity: 0.88; max-width: 500px; }
+  .hero-tags { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; }
+  .hero-tag {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12px;
+    color: white;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 1.4rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary-mid);
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 0.9rem;
+  }
+  .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .card .card-meta {
+    margin-top: 0.8rem;
+    font-size: 12px;
+    color: var(--primary-mid);
+    font-weight: 500;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .section-header h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--gray-800);
+  }
+  .section-header .badge {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ── CONTENT PAGE ── */
+  .content-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary);
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .content-back:hover { text-decoration: underline; }
+
+  .content-hero {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+  }
+  .content-hero h1 { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+  .content-hero p { font-size: 13px; color: var(--text-muted); }
+
+  .content-section {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .content-section h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .content-section h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin: 1.2rem 0 0.6rem;
+  }
+  .content-section p { font-size: 14px; line-height: 1.8; margin-bottom: 0.8rem; color: #353d50; }
+  .content-section p:last-child { margin-bottom: 0; }
+
+  /* ── CALL-OUT BOXES ── */
+  .callout {
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin: 1rem 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .callout.info { background: var(--primary-light); border-left: 3px solid var(--primary); color: #1a3d5c; }
+  .callout.tip { background: var(--success-light); border-left: 3px solid var(--success); color: #1a4a2e; }
+  .callout.warn { background: var(--warning-light); border-left: 3px solid var(--warning); color: #5c3a05; }
+  .callout.purple { background: var(--purple-light); border-left: 3px solid var(--purple); color: #2e1a5c; }
+  .callout strong { font-weight: 700; }
+
+  /* ── PRINCIPLE CARDS ── */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.9rem;
+    margin: 1rem 0;
+  }
+  .principle-card {
+    background: var(--gray-100);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid var(--gray-200);
+  }
+  .principle-card .p-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-mid);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .principle-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+  .principle-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── CYCLE STEPS ── */
+  .cycle-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 1rem 0;
+  }
+  .cycle-step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 0.8rem 0;
+    border-bottom: 1px dashed var(--gray-200);
+  }
+  .cycle-step:last-child { border-bottom: none; }
+  .step-num {
+    min-width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-content h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .step-content p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── EXERCISE TYPE TABS ── */
+  .tabs { display: flex; gap: 6px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--gray-300);
+    background: var(--white);
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ── EXERCISE TYPE DETAIL ── */
+  .ex-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .ex-type-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .ex-type-badge.discussion { background: var(--primary-light); color: var(--primary); }
+  .ex-type-badge.operation { background: var(--warning-light); color: #7a4d08; }
+
+  .ex-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ex-table th {
+    background: var(--gray-100);
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 700;
+    border: 1px solid var(--gray-200);
+    color: var(--gray-800);
+    font-size: 12px;
+  }
+  .ex-table td {
+    padding: 8px 12px;
+    border: 1px solid var(--gray-200);
+    vertical-align: top;
+    line-height: 1.6;
+    color: #353d50;
+  }
+  .ex-table tr:nth-child(even) td { background: var(--gray-100); }
+
+  /* ── QUIZ ── */
+  .quiz-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+  }
+  .quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+  .quiz-progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--gray-200);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+  .quiz-q-num { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .quiz-question {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 1.2rem;
+    line-height: 1.6;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-option {
+    padding: 11px 14px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.15s;
+    background: white;
+    text-align: left;
+    font-family: 'Noto Sans TC', sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .quiz-option:hover:not(:disabled) { border-color: var(--primary-mid); background: var(--primary-light); }
+  .quiz-option.correct { border-color: var(--success); background: var(--success-light); color: var(--success); font-weight: 600; }
+  .quiz-option.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-feedback {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: var(--success-light); color: #1a4a2e; }
+  .quiz-feedback.wrong { background: var(--danger-light); color: #5c1a1a; }
+  .quiz-next-btn {
+    margin-top: 1rem;
+    padding: 9px 24px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    display: none;
+    font-weight: 600;
+  }
+  .quiz-next-btn.show { display: inline-block; }
+  .quiz-next-btn:hover { background: var(--primary-mid); }
+  .quiz-score {
+    text-align: center;
+    padding: 2rem;
+    display: none;
+  }
+  .quiz-score.show { display: block; }
+  .quiz-score .score-num {
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .quiz-score p { font-size: 15px; color: var(--text-muted); }
+  .quiz-restart-btn {
+    margin-top: 1.2rem;
+    padding: 10px 28px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 600;
+  }
+
+  /* ── GLOSSARY ── */
+  .glossary-search {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 1rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    background: white;
+    color: var(--text);
+  }
+  .glossary-search:focus { outline: none; border-color: var(--primary); }
+  .glossary-item {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 1rem 1.2rem;
+    margin-bottom: 8px;
+  }
+  .glossary-item h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .glossary-item .abbr {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .glossary-item p { font-size: 13px; color: #353d50; line-height: 1.7; }
+  .hidden { display: none !important; }
+
+  /* ── CYCLE DIAGRAM ── */
+  .cycle-diagram {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+    margin: 1.2rem 0;
+  }
+  .cycle-box {
+    background: var(--primary-light);
+    border: 1.5px solid #b8d4ed;
+    border-radius: 8px;
+    padding: 0.9rem;
+    text-align: center;
+    position: relative;
+  }
+  .cycle-box.highlight {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+  .cycle-box .c-num {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.7;
+    margin-bottom: 3px;
+  }
+  .cycle-box h4 { font-size: 13px; font-weight: 700; }
+  .cycle-box p { font-size: 11.5px; opacity: 0.8; margin-top: 3px; line-height: 1.5; }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  .compare-table th {
+    background: var(--primary);
+    color: white;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .compare-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--gray-200);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: var(--gray-100); }
+  .type-pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .type-pill.d { background: var(--primary-light); color: var(--primary); }
+  .type-pill.o { background: var(--warning-light); color: #7a4d08; }
+
+  /* ── IMPROVEMENT SECTION ── */
+  .smart-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.6rem;
+    margin: 1rem 0;
+  }
+  .smart-box {
+    text-align: center;
+    padding: 0.9rem 0.5rem;
+    border-radius: 8px;
+  }
+  .smart-box .s-letter { font-size: 26px; font-weight: 700; margin-bottom: 3px; }
+  .smart-box h4 { font-size: 12px; font-weight: 700; }
+  .smart-box p { font-size: 11px; margin-top: 3px; opacity: 0.85; }
+  .smart-S { background: var(--primary-light); color: var(--primary); }
+  .smart-M { background: var(--success-light); color: var(--success); }
+  .smart-A { background: var(--warning-light); color: #7a4d08; }
+  .smart-R { background: var(--purple-light); color: var(--purple); }
+  .smart-T { background: var(--teal-light); color: var(--teal); }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    padding: 2rem 0 1rem;
+  }
+
+  @media (max-width: 600px) {
+    #topnav { padding: 0 1rem; }
+    #topnav nav a { padding: 5px 8px; font-size: 12px; }
+    .page { padding: 1rem; }
+    .smart-grid { grid-template-columns: repeat(3, 1fr); }
+    .cycle-diagram { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div id="topnav">
+  <div class="logo">HSEEP <span>演習指南</span></div>
+  <nav>
+    <a href="#" class="active" onclick="showPage('home',this)">首頁</a>
+    <a href="#" onclick="showPage('ch1',this)">基礎知識</a>
+    <a href="#" onclick="showPage('ch2',this)">專案管理</a>
+    <a href="#" onclick="showPage('ch3',this)">演習設計</a>
+    <a href="#" onclick="showPage('ch4',this)">演習類型</a>
+    <a href="#" onclick="showPage('ch5',this)">評核精進</a>
+    <a href="#" onclick="showPage('quiz',this)">測驗</a>
+    <a href="#" onclick="showPage('glossary',this)">名詞解釋</a>
+  </nav>
+</div>
+
+<!-- ══════════ HOME ══════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h1>HSEEP 桌上演習學習指南</h1>
+    <p>國土安全演習與評核計畫（Homeland Security Exercise and Evaluation Program）互動式學習平台，涵蓋演習規劃、執行、評核與精進全循環知識。</p>
+    <div class="hero-tags">
+      <span class="hero-tag">中華民國 114 年版</span>
+      <span class="hero-tag">桌上演習 TTX</span>
+      <span class="hero-tag">全 7 章 · 附錄</span>
+      <span class="hero-tag">互動測驗</span>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>學習章節</h2>
+    <span class="badge">7 個主題</span>
+  </div>
+  <div class="cards-grid">
+    <a class="card" onclick="showPage('ch1', null); return false;" href="#">
+      <div class="card-icon" style="background:#e8f2fa">📖</div>
+      <h3>第一章：HSEEP 基礎知識</h3>
+      <p>了解 HSEEP 的目的、適用範圍、五大任務領域、32 項核心能力與演習循環。</p>
+      <div class="card-meta">▶ 開始學習</div>
+    </a>
+    <a class="card" onclick="showPage('ch2', null); return false;" href="#">
+      <div class="card-icon" style="background:#e8f5ee">📋</div>
+      <h3>第二章：HSEEP 專案管理</h3>
+      <p>綜合整備週期、整合性整備規劃工作坊（IPPW）、多年期演習計畫與風險評估。</p>
+      <div class="card-meta">▶ 開始學習</div>
+    </a>
+    <a class="card" onclick="showPage('ch3', null); return false;" href="#">
+      <div class="card-icon" style="background:#fef0e6">🎯</div>
+      <h3>第三章：演習設計與開發</h3>
+      <p>五個規劃會議、演習規劃團隊、SMART 目標設定、情境設計與演習文件製作。</p>
+      <div class="card-meta">▶ 開始學習</div>
+    </a>
+    <a class="card" onclick="showPage('ch4', null); return false;" href="#">
+      <div class="card-icon" style="background:#f0ecfb">🔍</div>
+      <h3>第四章：演習類型</h3>
+      <p>討論型演習（研討會、工作坊、TTX、遊戲）與操作型演習（戰技操演、功能演習、全尺度演習）完整比較。</p>
+      <div class="card-meta">▶ 開始學習</div>
+    </a>
+    <a class="card" onclick="showPage('ch5', null); return false;" href="#">
+      <div class="card-icon" style="background:#e5f5f2">📊</div>
+      <h3>第五～六章：評核與精進</h3>
+      <p>演習評核計畫、AAR 事件後報告、精進計畫（IP）與 SMART 改善行動原則。</p>
+      <div class="card-meta">▶ 開始學習</div>
+    </a>
+    <a class="card" onclick="showPage('quiz', null); return false;" href="#">
+      <div class="card-icon" style="background:#fef8e7">✏️</div>
+      <h3>互動測驗</h3>
+      <p>透過隨機題庫測試您對 HSEEP 核心概念的掌握程度，即時獲得解題回饋。</p>
+      <div class="card-meta">▶ 開始測驗</div>
+    </a>
+    <a class="card" onclick="showPage('glossary', null); return false;" href="#">
+      <div class="card-icon" style="background:#fdeaea">📚</div>
+      <h3>名詞與縮略語</h3>
+      <p>HSEEP 關鍵術語、英文縮寫對照查詢，包含 IPPW、IPP、MSEL、AAR、TTX 等。</p>
+      <div class="card-meta">▶ 查詢名詞</div>
+    </a>
+  </div>
+
+  <div class="section-header">
+    <h2>HSEEP 演習循環 — 快速概覽</h2>
+  </div>
+  <div class="content-section">
+    <div class="cycle-diagram">
+      <div class="cycle-box highlight">
+        <div class="c-num">核心</div>
+        <h4>HSEEP 演習循環</h4>
+        <p>五個相互連結的階段</p>
+      </div>
+      <div class="cycle-box">
+        <div class="c-num">① 階段</div>
+        <h4>專案管理</h4>
+        <p>多年整備計畫、IPPW</p>
+      </div>
+      <div class="cycle-box">
+        <div class="c-num">② 階段</div>
+        <h4>設計與開發</h4>
+        <p>規劃會議、情境設計</p>
+      </div>
+      <div class="cycle-box">
+        <div class="c-num">③ 階段</div>
+        <h4>執行</h4>
+        <p>演習簡報、引導討論</p>
+      </div>
+      <div class="cycle-box">
+        <div class="c-num">④ 階段</div>
+        <h4>評核</h4>
+        <p>AAR、EvalPlan</p>
+      </div>
+      <div class="cycle-box">
+        <div class="c-num">⑤ 階段</div>
+        <h4>精進規劃</h4>
+        <p>IP、SMART 改善行動</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CH1 ══════════ -->
+<div class="page" id="page-ch1">
+  <a class="content-back" onclick="showPage('home',null)">← 返回首頁</a>
+  <div class="content-hero">
+    <h1>第一章：HSEEP 基礎知識</h1>
+    <p>涵蓋 HSEEP 目的、適用範圍、五大任務領域、32 項核心能力與基本原則</p>
+  </div>
+
+  <div class="content-section">
+    <h2>HSEEP 是什麼？</h2>
+    <p>國土安全演習和評核計畫（Homeland Security Exercise and Evaluation Program, <strong>HSEEP</strong>）是以能力為基礎的演習計畫管理一致性方法。它提供一套<strong>基本原則</strong>及<strong>通用演習方法</strong>，用來設計、開發、執行和評核演習，評估能力的建置、維持與運用進展。</p>
+    <div class="callout info">
+      <strong>核心精神：</strong>HSEEP 連結地方整備工作與國家整備目標，透過共享方法，促進各單位對演習規劃的一致理解，並促進互通性與合作。
+    </div>
+    <p>HSEEP 的重點在於利用演習社群的<strong>經驗教訓</strong>和<strong>最佳實踐</strong>，適應各個單位/組織（無論規模大小）的需求。</p>
+  </div>
+
+  <div class="content-section">
+    <h2>六大基本原則</h2>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="p-num">原則 01</div>
+        <h4>高階主管指導</h4>
+        <p>高階主管的早期且持續參與，是演習計畫成功的關鍵。</p>
+      </div>
+      <div class="principle-card">
+        <div class="p-num">原則 02</div>
+        <h4>風險知情</h4>
+        <p>透過識別與評估風險，確定整備優先事項與演習目標。</p>
+      </div>
+      <div class="principle-card">
+        <div class="p-num">原則 03</div>
+        <h4>能力為基礎、目標導向</h4>
+        <p>演習聚焦於能力導向目標的表現評估，識別能力差距。</p>
+      </div>
+      <div class="principle-card">
+        <div class="p-num">原則 04</div>
+        <h4>漸進式演習規劃</h4>
+        <p>循序漸進，隨時間推進逐步增加演習複雜性。</p>
+      </div>
+      <div class="principle-card">
+        <div class="p-num">原則 05</div>
+        <h4>全社群整合</h4>
+        <p>整合所有利害關係者，使全社群共同參與演習各階段。</p>
+      </div>
+      <div class="principle-card">
+        <div class="p-num">原則 06</div>
+        <h4>一致性方法</h4>
+        <p>所有演習使用一套通用方法，促進互通性與協作。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>五大任務領域</h2>
+    <p>HSEEP 依循五大任務領域（Mission Areas），每個領域對應特定核心能力：</p>
+    <div class="cycle-steps">
+      <div class="cycle-step">
+        <div class="step-num" style="background:#1a5c8f">1</div>
+        <div class="step-content">
+          <h4>預防（Prevention）</h4>
+          <p>重點在辨識危害、阻止及干預潛在威脅行為。包括跨部門規劃、情報分析、法證歸屬、截斷阻絕等。</p>
+        </div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-num" style="background:#2a7a4b">2</div>
+        <div class="step-content">
+          <h4>保護（Protection）</h4>
+          <p>避免重大威脅，保護民眾和資產。涵蓋出入管制、網路安全、人身保護措施、供應鏈安全等。</p>
+        </div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-num" style="background:#b87a10">3</div>
+        <div class="step-content">
+          <h4>減災（Mitigation）</h4>
+          <p>規劃長期減災措施、加強社區韌性、降低脆弱性。包括威脅危害辨識、風險評估、長期脆弱度降低。</p>
+        </div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-num" style="background:#b83232">4</div>
+        <div class="step-content">
+          <h4>應變（Response）</h4>
+          <p>災害發生後迅速採取行動，保護生命、財產與環境。涵蓋搜救、醫療、後勤、通訊、態勢評估等。</p>
+        </div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-num" style="background:#5a3d9e">5</div>
+        <div class="step-content">
+          <h4>復原重建（Recovery）</h4>
+          <p>災後恢復規劃。推動經濟復原、社會健康服務、住居重建及自然文化資源維護。</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout tip">
+      <strong>重要提醒：</strong>「規劃」、「公共資訊與警報」、「作業協調」三項核心能力橫跨所有五大任務領域。32 項核心能力中，部分能力屬多重任務領域。
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CH2 ══════════ -->
+<div class="page" id="page-ch2">
+  <a class="content-back" onclick="showPage('home',null)">← 返回首頁</a>
+  <div class="content-hero">
+    <h1>第二章：HSEEP 專案管理</h1>
+    <p>綜合整備週期、IPPW 工作坊、多年期計畫與風險評估</p>
+  </div>
+
+  <div class="content-section">
+    <h2>綜合整備週期（Integrated Preparedness Cycle）</h2>
+    <p>綜合整備週期提供持續可靠的方法支援決策、資源分配，包含 7 個相互連結的要素：</p>
+    <div class="cycle-steps">
+      <div class="cycle-step"><div class="step-num">1</div><div class="step-content"><h4>威脅、危害和風險</h4><p>持續收集感知、現有及潛在威脅的歷史與最新資料，作為整備基礎。</p></div></div>
+      <div class="cycle-step"><div class="step-num">2</div><div class="step-content"><h4>整備優先次序</h4><p>根據特定單位辨識出的不足和差距擬定，推動演習計畫和個別演習的發展。</p></div></div>
+      <div class="cycle-step"><div class="step-num">3</div><div class="step-content"><h4>計畫（Plan）</h4><p>確認哪些計畫、政策、程序需要驗證或修訂，並評估是否充分因應需求。</p></div></div>
+      <div class="cycle-step"><div class="step-num">4</div><div class="step-content"><h4>組織/裝備</h4><p>確認哪些單位需要演習，及設備、MOU/MOA 協議的準備情形。</p></div></div>
+      <div class="cycle-step"><div class="step-num">5</div><div class="step-content"><h4>訓練（Train）</h4><p>確認訓練差距、確保人員接受適當的知識、技能和能力訓練。</p></div></div>
+      <div class="cycle-step"><div class="step-num">6</div><div class="step-content"><h4>演習（Exercise）</h4><p>透過演習測試/驗證計畫、組織、設備和訓練，確認優勢與需改善領域。</p></div></div>
+      <div class="cycle-step"><div class="step-num">7</div><div class="step-content"><h4>評核/精進</h4><p>確定優勢和改善措施，辨識能力差距，支援持續改善。</p></div></div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>整合性整備規劃工作坊（IPPW）</h2>
+    <p>IPPW 的目的在凝聚全社群利害關係人，確立計畫級別的優先事項，並擬定多年期整備行動時間表。</p>
+    <div class="callout info">
+      <strong>IPPW 四大效益：</strong>（1）促進全社群協調協作；（2）避免重複執行相同工作；（3）確保資源與經費有效運用；（4）防止過度分配關鍵人員的工作負擔。
+    </div>
+    <h3>工作坊期間應考量的因素</h3>
+    <p>與會者應考量：迄今計畫成果、單位與國家威脅危害、過去一年進展、需求修正、將需求轉換為整備優先次序、追蹤精進計畫行動、確認資金來源、協調整備行動日程。</p>
+  </div>
+
+  <div class="content-section">
+    <h2>THIRA 風險評估三步驟</h2>
+    <p>威脅和危害辨識及風險評估（Threat and Hazard Identification and Risk Assessment, <strong>THIRA</strong>）流程分三步驟：</p>
+    <div class="cycle-steps">
+      <div class="cycle-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>辨識威脅和危險</h4>
+          <p>根據經驗、預測和專業知識，確定主要關注的威脅和危害清單（自然災害、技術災害、人為災害）。</p>
+        </div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>勾勒威脅和危險的脈絡</h4>
+          <p>說明威脅或危害可能如何影響社群，包括位置、強度、時間，以及對人員、財產、基礎設施的影響。</p>
+        </div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>建立能力目標</h4>
+          <p>根據評估出的風險影響，確定應具備的能力目標，即事件發生時應達到的應變能力。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CH3 ══════════ -->
+<div class="page" id="page-ch3">
+  <a class="content-back" onclick="showPage('home',null)">← 返回首頁</a>
+  <div class="content-hero">
+    <h1>第三章：演習設計與開發</h1>
+    <p>五大規劃會議、演習目標設定、情境設計與演習文件</p>
+  </div>
+
+  <div class="content-section">
+    <h2>五個演習規劃會議</h2>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>會議名稱</th>
+          <th>縮寫</th>
+          <th>主要任務</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>概念與目標會議</strong></td>
+          <td>C&O</td>
+          <td>確認演習目標、範疇、日期與參與者；高階主管指導方向</td>
+        </tr>
+        <tr>
+          <td><strong>初期規劃會議</strong></td>
+          <td>IPM</td>
+          <td>確認演習設計元素、後勤需求、時間表、參與角色分工</td>
+        </tr>
+        <tr>
+          <td><strong>中期規劃會議</strong></td>
+          <td>MPM</td>
+          <td>審查演習文件草稿、情境發展進度、後勤規劃</td>
+        </tr>
+        <tr>
+          <td><strong>主要境況清單會議</strong></td>
+          <td>MSEL</td>
+          <td>確認主要境況清單（Injects）的順序、時機與對應目標</td>
+        </tr>
+        <tr>
+          <td><strong>最終規劃會議</strong></td>
+          <td>FPM</td>
+          <td>審核所有演習文件、確認後勤安排、演習前最後確認</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="content-section">
+    <h2>演習目標 SMART 原則</h2>
+    <p>演習目標應符合 SMART 原則，確保目標具體可測量：</p>
+    <div class="smart-grid">
+      <div class="smart-box smart-S">
+        <div class="s-letter">S</div>
+        <h4>具體性</h4>
+        <p>Specific</p>
+      </div>
+      <div class="smart-box smart-M">
+        <div class="s-letter">M</div>
+        <h4>可測量</h4>
+        <p>Measurable</p>
+      </div>
+      <div class="smart-box smart-A">
+        <div class="s-letter">A</div>
+        <h4>可實現</h4>
+        <p>Achievable</p>
+      </div>
+      <div class="smart-box smart-R">
+        <div class="s-letter">R</div>
+        <h4>相關性</h4>
+        <p>Relevant</p>
+      </div>
+      <div class="smart-box smart-T">
+        <div class="s-letter">T</div>
+        <h4>時間限定</h4>
+        <p>Time-bound</p>
+      </div>
+    </div>
+    <div class="callout tip">
+      <strong>良好演習目標格式：</strong>（主體）在（條件/時限）內，達成（可測量標準），以驗證（核心能力）。演習目標數量通常為 3～5 個，不宜過多。
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>主要演習文件</h2>
+    <div class="cycle-steps">
+      <div class="cycle-step"><div class="step-num" style="background:#5a3d9e">1</div><div class="step-content"><h4>演習計畫（ExPlan）</h4><p>核心文件，說明演習目的、目標、情境、後勤與預期成果。</p></div></div>
+      <div class="cycle-step"><div class="step-num" style="background:#5a3d9e">2</div><div class="step-content"><h4>情境手冊（Scenario）</h4><p>描述演習情境背景，提供情境推展、媒體信件等模擬輸入。</p></div></div>
+      <div class="cycle-step"><div class="step-num" style="background:#5a3d9e">3</div><div class="step-content"><h4>主要境況清單（MSEL）</h4><p>列出所有即時狀況（Injects）的時序、目標對應與預期反應。</p></div></div>
+      <div class="cycle-step"><div class="step-num" style="background:#5a3d9e">4</div><div class="step-content"><h4>促成者/評核官手冊（F/E Handbook）</h4><p>引導者使用的指南，含討論問題、評核標準與引導技巧。</p></div></div>
+      <div class="cycle-step"><div class="step-num" style="background:#5a3d9e">5</div><div class="step-content"><h4>參與者手冊（Player Handbook）</h4><p>提供給參與者的資訊，包含角色、職責、情境概述與規則說明。</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CH4 演習類型 ══════════ -->
+<div class="page" id="page-ch4">
+  <a class="content-back" onclick="showPage('home',null)">← 返回首頁</a>
+  <div class="content-hero">
+    <h1>第四章：演習類型完整說明</h1>
+    <p>討論型演習 vs. 操作型演習，7 種演習類型詳細比較</p>
+  </div>
+
+  <div class="content-section">
+    <h2>演習類型總覽</h2>
+    <table class="compare-table">
+      <thead>
+        <tr><th>類別</th><th>演習類型</th><th>核心特色</th><th>典型產出</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="type-pill d">討論型</span></td>
+          <td>研討會（Seminar）</td>
+          <td>講座為主、互動有限、介紹或概述</td>
+          <td>會議記錄、AAR/IP</td>
+        </tr>
+        <tr>
+          <td><span class="type-pill d">討論型</span></td>
+          <td>工作坊（Workshop）</td>
+          <td>高互動、產出具體文件成果</td>
+          <td>SOP、COOP、互助協議</td>
+        </tr>
+        <tr>
+          <td><span class="type-pill d">討論型</span></td>
+          <td>桌上演習（TTX）</td>
+          <td>結構化討論、情境決策、無責備環境</td>
+          <td>計畫修訂建議、AAR/IP</td>
+        </tr>
+        <tr>
+          <td><span class="type-pill d">討論型</span></td>
+          <td>遊戲（Game）</td>
+          <td>競爭性、動態決策、多團隊互動</td>
+          <td>決策分析報告、AAR/IP</td>
+        </tr>
+        <tr>
+          <td><span class="type-pill o">操作型</span></td>
+          <td>戰技操演（Drill）</td>
+          <td>單一功能驗證、立即性回饋</td>
+          <td>訓練評估報告、AAR/IP</td>
+        </tr>
+        <tr>
+          <td><span class="type-pill o">操作型</span></td>
+          <td>功能演習（FE）</td>
+          <td>EOC 指揮控制、跨機關協調、模擬站</td>
+          <td>績效分析、AAR/IP</td>
+        </tr>
+        <tr>
+          <td><span class="type-pill o">操作型</span></td>
+          <td>全尺度演習（FSE）</td>
+          <td>最複雜、實地部署、多機關聯合</td>
+          <td>全面能力評估、AAR/IP</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="content-section">
+    <h2>各類型詳細說明</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'seminar')">研討會</button>
+      <button class="tab-btn" onclick="switchTab(this,'workshop')">工作坊</button>
+      <button class="tab-btn" onclick="switchTab(this,'ttx')">桌上演習</button>
+      <button class="tab-btn" onclick="switchTab(this,'game')">遊戲</button>
+      <button class="tab-btn" onclick="switchTab(this,'drill')">戰技操演</button>
+      <button class="tab-btn" onclick="switchTab(this,'fe')">功能演習</button>
+      <button class="tab-btn" onclick="switchTab(this,'fse')">全尺度演習</button>
+    </div>
+
+    <div class="tab-content active" id="tab-seminar">
+      <div class="ex-header">
+        <span class="ex-type-badge discussion">討論型演習</span>
+        <h3>研討會（Seminar）</h3>
+      </div>
+      <table class="ex-table">
+        <tr><th>目的</th><td>提供共同理解框架；作為制定或修改現有計畫、政策或程序的良好起點</td></tr>
+        <tr><th>架構</th><td>以講座為主；多場簡報、SME 座談或案例研討；由主持人帶領；參與者回饋有限</td></tr>
+        <tr><th>參與者目標</th><td>了解或評估跨機構能力及跨轄區作業；設定未來能力發展目標</td></tr>
+        <tr><th>執行特色</th><td>時間限制較少；小型或大型團體皆適用</td></tr>
+        <tr><th>產出</th><td>會議記錄、議題報告；事件後報告（AAR）/ 精進計畫（IP）</td></tr>
+      </table>
+    </div>
+
+    <div class="tab-content" id="tab-workshop">
+      <div class="ex-header">
+        <span class="ex-type-badge discussion">討論型演習</span>
+        <h3>工作坊（Workshop）</h3>
+      </div>
+      <table class="ex-table">
+        <tr><th>目的</th><td>增加參與者互動，專注於產出具體成果；目標、產出應明確定義</td></tr>
+        <tr><th>架構</th><td>講座、簡報、專家座談、案例研討；促成分組討論；由主持人帶領</td></tr>
+        <tr><th>參與者目標</th><td>以團隊方式開發具體產出；達成共識；蒐集或分享資訊</td></tr>
+        <tr><th>執行特色</th><td>需廣泛邀請利害關係人；依據明確目標執行；討論多於講授；分組討論</td></tr>
+        <tr><th>產出</th><td>緊急應變計畫（EOP）、互助協議、SOP、COOP、工作坊摘要報告、AAR/IP</td></tr>
+      </table>
+    </div>
+
+    <div class="tab-content" id="tab-ttx">
+      <div class="ex-header">
+        <span class="ex-type-badge discussion">討論型演習</span>
+        <h3>桌上型演習（Tabletop Exercise, TTX）</h3>
+      </div>
+      <div class="callout purple">
+        <strong>TTX 核心精神：</strong>以情境討論與集體決策為主，強調合作和整體流程檢核。在「無責備環境（no-fault environment）」中進行，讓參與者自由分享觀點而不擔心受到指責。
+      </div>
+      <table class="ex-table">
+        <tr><th>目的</th><td>引導針對演習情境的各種議題進行討論；促進概念理解、識別優勢與需改進之處</td></tr>
+        <tr><th>架構</th><td>以模擬時間呈現情境；小組形式討論問題；可全體會議或分組討論；由主持人引導</td></tr>
+        <tr><th>參與者目標</th><td>提升認識；加強對自身角色職責的理解；驗證計畫與程序可行性</td></tr>
+        <tr><th>執行特色</th><td>需要具備經驗的主持人；進行深入討論；創造問題解決環境；無責備環境</td></tr>
+        <tr><th>產出</th><td>對現有計畫、政策及程序的修訂建議；AAR/IP</td></tr>
+      </table>
+    </div>
+
+    <div class="tab-content" id="tab-game">
+      <div class="ex-header">
+        <span class="ex-type-badge discussion">討論型演習</span>
+        <h3>遊戲（Game）</h3>
+      </div>
+      <div class="callout info">
+        <strong>TTX vs. Game 差異：</strong>TTX 著重情境討論與集體決策，互動性高但無競爭成分。Game 更突出動態互動與競爭性，情境變化更即時且具「競爭」或「對抗」設計，更適合測試即時反應。
+      </div>
+      <table class="ex-table">
+        <tr><th>目的</th><td>模擬作業情境，探索決策與行動的影響；識別關鍵決策點</td></tr>
+        <tr><th>架構</th><td>通常兩組或以上團隊；根據規則、數據與程序模擬情境；決策可快速高壓或審慎緩慢</td></tr>
+        <tr><th>參與者目標</th><td>探索決策過程與影響；「假設情境」分析；評估現行與潛在策略</td></tr>
+        <tr><th>執行特色</th><td>不使用實際資源；通常涉及兩組或以上團隊；可含逐步增加複雜度的模型</td></tr>
+        <tr><th>產出</th><td>驗證計畫、政策與程序；評估資源需求；AAR/IP</td></tr>
+      </table>
+    </div>
+
+    <div class="tab-content" id="tab-drill">
+      <div class="ex-header">
+        <span class="ex-type-badge operation">操作型演習</span>
+        <h3>戰技操演（Drill）</h3>
+      </div>
+      <table class="ex-table">
+        <tr><th>目的</th><td>協調與監督特定機關活動以驗證特定功能或能力；通常用於驗證單一作業或功能</td></tr>
+        <tr><th>架構</th><td>可作為獨立演習或系列演習的一部分；需具備明確定義的計畫、程序與協議；運用 MSEL</td></tr>
+        <tr><th>參與者目標</th><td>評估新程序、政策及/或設備；練習與維持技能；為未來演習做好準備</td></tr>
+        <tr><th>執行特色</th><td>立即性回饋；逼真環境；聚焦範圍較窄；獨立進行；依據既定標準衡量結果</td></tr>
+        <tr><th>產出</th><td>確認計畫是否能按設計執行；評估是否需要進一步訓練；強化最佳實務；AAR/IP</td></tr>
+      </table>
+    </div>
+
+    <div class="tab-content" id="tab-fe">
+      <div class="ex-header">
+        <span class="ex-type-badge operation">操作型演習</span>
+        <h3>功能演習（Functional Exercise, FE）</h3>
+      </div>
+      <table class="ex-table">
+        <tr><th>目的</th><td>驗證與評核能力、多項功能及/或相互依賴的活動群組；演習管理、指揮與控制職能</td></tr>
+        <tr><th>架構</th><td>透過逼真情境模擬事件發展；控制人員使用 MSEL；評核官觀察行為並與標準比較</td></tr>
+        <tr><th>參與者目標</th><td>驗證與評核能力；聚焦於計畫、政策與程序</td></tr>
+        <tr><th>執行特色</th><td>在逼真環境中進行；模擬資源調派；使用「模擬站（Simulation Cell）」與 MSEL；包含控制官與評核官</td></tr>
+        <tr><th>產出</th><td>評核 EOC 及人員管理能力；進行績效分析；強化合作關係；AAR/IP</td></tr>
+      </table>
+    </div>
+
+    <div class="tab-content" id="tab-fse">
+      <div class="ex-header">
+        <span class="ex-type-badge operation">操作型演習</span>
+        <h3>全尺度演習（Full-scale Exercise, FSE）</h3>
+      </div>
+      <div class="callout warn">
+        <strong>FSE 是最複雜的演習類型，</strong>需要大量資源、跨機關協調與實地部署。通常是演習系列的最高峰，前期需透過戰技操演和功能演習逐步建立能力。
+      </div>
+      <table class="ex-table">
+        <tr><th>目的</th><td>實際部署資源與人員，在接近真實情境中測試整體應變能力；最高複雜度的演習類型</td></tr>
+        <tr><th>架構</th><td>包含事件現場與 EOC 的多地點協同運作；有完整的控制架構、MSEL 與模擬站</td></tr>
+        <tr><th>執行特色</th><td>實際動員資源與人員；需大量規劃與後勤支援；多機關聯合參與</td></tr>
+        <tr><th>產出</th><td>全面能力評估；識別資源缺口；強化跨機關合作；AAR/IP</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CH5 評核精進 ══════════ -->
+<div class="page" id="page-ch5">
+  <a class="content-back" onclick="showPage('home',null)">← 返回首頁</a>
+  <div class="content-hero">
+    <h1>第五～六章：演習評核與精進規劃</h1>
+    <p>評核架構、AAR 事件後報告、精進計畫與 SMART 改善行動</p>
+  </div>
+
+  <div class="content-section">
+    <h2>演習評核架構</h2>
+    <p>有效的評核可衡量演習表現是否達成目標，並辨識強項及待改進領域。評核工作貫穿整個演習規劃循環。</p>
+    <h3>評核小組主要工具</h3>
+    <div class="cycle-steps">
+      <div class="cycle-step"><div class="step-num" style="background:#1a7a6a">1</div><div class="step-content"><h4>演習評核計畫（EvalPlan）</h4><p>概述評核方法，明確評核官的工作任務、評核能力及說明觀察重點。</p></div></div>
+      <div class="cycle-step"><div class="step-num" style="background:#1a7a6a">2</div><div class="step-content"><h4>促成者/評核官手冊（F/E Handbook）</h4><p>桌上演習促成者使用，含引導問題、討論提示與評核觀察重點。</p></div></div>
+      <div class="cycle-step"><div class="step-num" style="background:#1a7a6a">3</div><div class="step-content"><h4>控制官/評核官手冊（C/E Handbook）</h4><p>操作型演習使用，含控制機制、情境注入時機與評核標準。</p></div></div>
+      <div class="cycle-step"><div class="step-num" style="background:#1a7a6a">4</div><div class="step-content"><h4>演習評核手冊（EEG）</h4><p>提供每個核心能力的績效目標、相關任務與觀察記錄說明。</p></div></div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>演習後的三項活動</h2>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="p-num">活動 01</div>
+        <h4>參與者事件後即時反餽（Player Hotwash）</h4>
+        <p>演習結束後立即進行，讓參與者分享直接的第一手感受與觀察。</p>
+      </div>
+      <div class="principle-card">
+        <div class="p-num">活動 02</div>
+        <h4>控制官/評核官匯報（C/E Debrief）</h4>
+        <p>評核官分享觀察結果，確認資料完整性，準備後續分析工作。</p>
+      </div>
+      <div class="principle-card">
+        <div class="p-num">活動 03</div>
+        <h4>事件後報告（AAR）/ 事件後會議（AAM）</h4>
+        <p>AAR 記錄分析結果；AAM 由高階主管主持，確認改善行動優先順序。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>精進規劃（Improvement Planning）</h2>
+    <p>精進計畫（IP）列出從演習或真實世界事件中識別的改善措施，推動計畫、組織/裝備、訓練及演習能力的持續提升。</p>
+    <div class="callout tip">
+      <strong>精進計畫核心元素：</strong>改善行動描述、相關能力、負責單位/人員、完成時限、所需資源、追蹤狀態。
+    </div>
+    <h3>SMART 改善行動原則</h3>
+    <p>每項改善行動都應符合 SMART 原則，確保可執行、可追蹤：</p>
+    <div class="smart-grid">
+      <div class="smart-box smart-S"><div class="s-letter">S</div><h4>具體</h4><p>明確說明要做什麼</p></div>
+      <div class="smart-box smart-M"><div class="s-letter">M</div><h4>可測量</h4><p>設定明確成效指標</p></div>
+      <div class="smart-box smart-A"><div class="s-letter">A</div><h4>可達成</h4><p>考量資源與能力</p></div>
+      <div class="smart-box smart-R"><div class="s-letter">R</div><h4>相關</h4><p>連結整備優先事項</p></div>
+      <div class="smart-box smart-T"><div class="s-letter">T</div><h4>有時限</h4><p>訂定完成期限</p></div>
+    </div>
+    <div class="callout info">
+      <strong>SMART 改善行動範例（不佳）：</strong>「改善通訊」。<br>
+      <strong>SMART 改善行動範例（良好）：</strong>「緊急管理辦公室將於 114 年 6 月 30 日前，修訂緊急通訊程序 SOP，確保各部門在接獲通報後 30 分鐘內完成初步情報彙整與回報。」
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ ══════════ -->
+<div class="page" id="page-quiz">
+  <div class="content-hero">
+    <h1>HSEEP 知識測驗</h1>
+    <p>測試您對 HSEEP 核心概念的掌握程度，共 10 題</p>
+  </div>
+  <div class="quiz-card" id="quiz-main">
+    <div class="quiz-progress">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quiz-prog" style="width:10%"></div>
+      </div>
+      <span class="quiz-q-num" id="quiz-qnum">第 1 題 / 共 10 題</span>
+    </div>
+    <div class="quiz-question" id="quiz-q"></div>
+    <div class="quiz-options" id="quiz-opts"></div>
+    <div class="quiz-feedback" id="quiz-fb"></div>
+    <button class="quiz-next-btn" id="quiz-next" onclick="nextQuestion()">下一題 →</button>
+  </div>
+  <div class="quiz-score" id="quiz-score">
+    <div class="score-num" id="score-display">0/10</div>
+    <p id="score-msg"></p>
+    <button class="quiz-restart-btn" onclick="startQuiz()">重新測驗</button>
+  </div>
+</div>
+
+<!-- ══════════ GLOSSARY ══════════ -->
+<div class="page" id="page-glossary">
+  <div class="content-hero">
+    <h1>名詞與縮略語查詢</h1>
+    <p>HSEEP 關鍵術語與英文縮寫對照</p>
+  </div>
+  <input class="glossary-search" type="text" id="glos-search" placeholder="搜尋術語或縮寫，例如：MSEL、AAR、TTX..." oninput="filterGlossary()">
+  <div id="glos-list"></div>
+</div>
+
+<div class="page-footer" id="page-footer">
+  <p>HSEEP 桌上演習指導手冊（中華民國 114 年 10 月版）互動學習網頁</p>
+</div>
+
+<script>
+// ── PAGE NAVIGATION ──
+function showPage(id, linkEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('#topnav nav a').forEach(a => a.classList.remove('active'));
+  if (linkEl) linkEl.classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'quiz') startQuiz();
+  if (id === 'glossary') renderGlossary();
+}
+
+// ── TABS ──
+function switchTab(btn, tabId) {
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.closest('.content-section').querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+}
+
+// ── QUIZ ──
+const allQuestions = [
+  {
+    q: 'HSEEP 的全名是什麼？',
+    opts: ['Hazard Safety Exercise and Evaluation Program','Homeland Security Exercise and Evaluation Program','Home Security Emergency Event Plan','Hazard Study and Emergency Evaluation Program'],
+    ans: 1,
+    explain: 'HSEEP 代表「Homeland Security Exercise and Evaluation Program」（國土安全演習和評核計畫），是以能力為基礎的演習計畫管理一致性方法。'
+  },
+  {
+    q: '以下哪一項不是 HSEEP 的六大基本原則？',
+    opts: ['高階主管指導','風險知情','財務導向','全社群整合'],
+    ans: 2,
+    explain: 'HSEEP 的六大基本原則為：高階主管指導、風險知情、以能力為基礎、漸進式演習規劃、全社群整合、一致性方法。財務導向並非原則之一。'
+  },
+  {
+    q: '下列哪三項核心能力橫跨 HSEEP 五大任務領域？',
+    opts: ['規劃、公共資訊與警告、作業協調','預防、減災、應變','情報共享、搜救、通訊','風險評估、人身保護、住宅'],
+    ans: 0,
+    explain: '「規劃（Planning）」、「公共資訊與警告（Public Information and Warning）」、「作業協調（Operational Coordination）」三項核心能力橫跨所有五大任務領域。'
+  },
+  {
+    q: '桌上演習（TTX）的主要特色是什麼？',
+    opts: ['實際部署人員與資源','在無責備環境中進行情境討論與集體決策','測試單一機關的單一功能','具有競爭性對抗設計的動態情境'],
+    ans: 1,
+    explain: 'TTX 著重於情境討論與集體決策，強調合作和整體流程檢核。核心是「無責備環境（no-fault environment）」，讓參與者自由分享觀點而不擔心受到指責。'
+  },
+  {
+    q: 'THIRA 代表什麼？',
+    opts: ['訓練、危害識別、整備行動','威脅和危害辨識及風險評估','緊急應變與恢復行動架構','全面整備計畫與資源評估'],
+    ans: 1,
+    explain: 'THIRA 全名為「Threat and Hazard Identification and Risk Assessment」（威脅和危害辨識及風險評估），包含三步驟：辨識威脅危害、勾勒脈絡、建立能力目標。'
+  },
+  {
+    q: 'IPPW 是什麼？',
+    opts: ['即時預警與通報系統','整合性整備規劃工作坊','重大事件後評核程序','演習執行後的匯報活動'],
+    ans: 1,
+    explain: 'IPPW 全名為「Integrated Preparedness Planning Workshop（整合性整備規劃工作坊）」，旨在凝聚全社群利害關係人，確立計畫級別的優先事項，並擬定多年期整備行動時間表。'
+  },
+  {
+    q: '以下哪一個不是演習規劃的五個正式會議之一？',
+    opts: ['概念與目標（C&O）會議','初期規劃會議（IPM）','主要境況清單（MSEL）會議','演習後檢討（AAR）會議'],
+    ans: 3,
+    explain: '演習規劃的五個正式會議為：C&O 會議、初期規劃會議（IPM）、中期規劃會議（MPM）、MSEL 會議、最終規劃會議（FPM）。演習後檢討（AAR）是評核階段的產出，不是規劃會議。'
+  },
+  {
+    q: '遊戲（Game）與桌上演習（TTX）最主要的差異是什麼？',
+    opts: ['TTX 需要更多人員參與','Game 具有競爭性和即時動態情境；TTX 著重討論與集體決策','TTX 使用 MSEL；Game 不使用','Game 適合操作型演習；TTX 只適合討論型'],
+    ans: 1,
+    explain: 'Game 更突出動態互動與競爭性，情境變化更即時且具競爭或對抗設計，更適合測試即時反應。TTX 著重情境討論與集體決策，強調合作和整體流程檢核，互動性高但不具備即時競爭成分。'
+  },
+  {
+    q: 'SMART 原則中的「M」代表什麼？',
+    opts: ['可管理的（Manageable）','可測量的（Measurable）','多元的（Multi-faceted）','有意義的（Meaningful）'],
+    ans: 1,
+    explain: 'SMART 原則：S=Specific（具體）、M=Measurable（可測量）、A=Achievable（可達成）、R=Relevant（相關）、T=Time-bound（有時限）。'
+  },
+  {
+    q: '以下哪種演習類型最適合評核 EOC（緊急應變中心）的指揮控制能力？',
+    opts: ['研討會（Seminar）','桌上演習（TTX）','功能演習（Functional Exercise）','戰技操演（Drill）'],
+    ans: 2,
+    explain: '功能演習（FE）主要評核管理層級的指揮與控制功能的協調能力，特別針對 EOC、ICS 統一指揮或多機構協調中心，通常會模擬人員調動、設備運輸與執行任務的場景。'
+  }
+];
+
+let shuffled = [], current = 0, score = 0;
+
+function startQuiz() {
+  shuffled = [...allQuestions].sort(() => Math.random()-0.5);
+  current = 0; score = 0;
+  document.getElementById('quiz-main').style.display = 'block';
+  document.getElementById('quiz-score').classList.remove('show');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = shuffled[current];
+  document.getElementById('quiz-q').textContent = q.q;
+  document.getElementById('quiz-qnum').textContent = `第 ${current+1} 題 / 共 ${shuffled.length} 題`;
+  document.getElementById('quiz-prog').style.width = ((current+1)/shuffled.length*100)+'%';
+  const optsEl = document.getElementById('quiz-opts');
+  optsEl.innerHTML = '';
+  q.opts.forEach((o,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = o;
+    btn.onclick = () => selectAnswer(i);
+    optsEl.appendChild(btn);
+  });
+  document.getElementById('quiz-fb').className = 'quiz-feedback';
+  document.getElementById('quiz-next').className = 'quiz-next-btn';
+}
+
+function selectAnswer(idx) {
+  const q = shuffled[current];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.disabled = true);
+  opts[q.ans].classList.add('correct');
+  const fb = document.getElementById('quiz-fb');
+  if (idx === q.ans) {
+    score++;
+    opts[idx].classList.add('correct');
+    fb.textContent = '✓ 正確！' + q.explain;
+    fb.className = 'quiz-feedback correct show';
+  } else {
+    opts[idx].classList.add('wrong');
+    fb.textContent = '✗ 答案是「' + q.opts[q.ans] + '」。' + q.explain;
+    fb.className = 'quiz-feedback wrong show';
+  }
+  document.getElementById('quiz-next').className = 'quiz-next-btn show';
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= shuffled.length) {
+    document.getElementById('quiz-main').style.display = 'none';
+    const sc = document.getElementById('quiz-score');
+    sc.classList.add('show');
+    document.getElementById('score-display').textContent = score + '/' + shuffled.length;
+    const pct = score/shuffled.length;
+    let msg = '';
+    if (pct >= 0.9) msg = '優秀！您對 HSEEP 有深入的掌握。';
+    else if (pct >= 0.7) msg = '良好！建議再複習幾個章節。';
+    else if (pct >= 0.5) msg = '還需加油！請多複習各章節內容。';
+    else msg = '建議從第一章開始重新學習。';
+    document.getElementById('score-msg').textContent = msg;
+  } else {
+    renderQuestion();
+  }
+}
+
+// ── GLOSSARY ──
+const glossaryData = [
+  { term: 'HSEEP', full: '國土安全演習和評核計畫', en: 'Homeland Security Exercise and Evaluation Program', def: '以能力為基礎的演習計畫管理一致性方法，提供通用的演習設計、開發、執行和評核框架。' },
+  { term: 'TTX', full: '桌上型演習', en: 'Tabletop Exercise', def: '一種以討論為主的演練方式，促進概念理解、確認優勢與需改善領域。通常在會議桌旁進行，討論虛擬、可信的危機情境。' },
+  { term: 'IPPW', full: '整合性整備規劃工作坊', en: 'Integrated Preparedness Planning Workshop', def: '旨在凝聚全社群利害關係人，確立計畫級別優先事項，並擬定多年期整備行動時間表的工作坊。' },
+  { term: 'IPP', full: '整合性整備計畫', en: 'Integrated Preparedness Plan', def: '確立整備優先事項並規劃多年期整備活動時程的動態計畫文件，每年或依需要更新。' },
+  { term: 'AAR', full: '事件後報告', en: 'After Action Report', def: '演習結束後整理的報告，記錄分析結果、強項、待改進領域及改善行動建議。' },
+  { term: 'AAM', full: '事件後會議', en: 'After-Action Meeting', def: '演習後由高階主管主持的會議，確認並排定 AAR 中識別的改善行動優先順序。' },
+  { term: 'IP', full: '精進計畫', en: 'Improvement Plan', def: '列出改善行動的計畫，指定負責單位、完成時限與所需資源，推動能力的持續改善。' },
+  { term: 'MSEL', full: '主要境況清單', en: 'Master Scenario Events List', def: '列出演習中所有即時狀況（Injects）的時序、對應目標與預期反應的完整清單。' },
+  { term: 'THIRA', full: '威脅和危害辨識及風險評估', en: 'Threat and Hazard Identification and Risk Assessment', def: '三步驟風險評估流程：辨識威脅危害、勾勒脈絡影響、建立能力目標。' },
+  { term: 'C&O', full: '概念與目標會議', en: 'Concept and Objective Meeting', def: '演習規劃的第一個正式會議，確認演習目標、範疇、日期與參與者，並由高階主管提供指導方向。' },
+  { term: 'IPM', full: '初期規劃會議', en: 'Initial Planning Meeting', def: '演習規劃的第二個正式會議，確認演習設計元素、後勤需求、時間表與角色分工。' },
+  { term: 'MPM', full: '中期規劃會議', en: 'Midterm Planning Meeting', def: '演習規劃的第三個正式會議，審查演習文件草稿、情境發展進度與後勤規劃。' },
+  { term: 'FPM', full: '最終規劃會議', en: 'Final Planning Meeting', def: '演習規劃的最後一個正式會議，審核所有文件、確認後勤安排，演習前最後確認。' },
+  { term: 'EvalPlan', full: '演習評核計畫', en: 'Evaluation Plan', def: '概述演習評核方法的計畫，明確評核官的工作任務、評核能力及觀察重點。' },
+  { term: 'EEG', full: '演習評核手冊', en: 'Exercise Evaluation Guide', def: '提供每個核心能力的績效目標、相關任務與觀察記錄說明的工具文件。' },
+  { term: 'ExPlan', full: '演習計畫', en: 'Exercise Plan', def: '演習的核心文件，說明演習目的、目標、情境概述、後勤安排與預期成果。' },
+  { term: 'EOC', full: '緊急應變中心', en: 'Emergency Operations Center', def: '協調災害應變行動的指揮管制中心，功能演習與全尺度演習常以其為核心測試對象。' },
+  { term: 'ICS', full: '事故現場指揮系統', en: 'Incident Command System', def: '標準化的現場應變管理系統，用於指揮、控制和協調現場應變行動。' },
+  { term: 'SOP', full: '標準作業程序', en: 'Standard Operating Procedure', def: '記錄特定任務執行步驟的書面指引，常作為工作坊的產出成果之一。' },
+  { term: 'COOP', full: '營運持續計畫', en: 'Continuity of Operations Plan', def: '確保組織在緊急情況下維持核心功能的計畫，常作為工作坊的產出成果之一。' },
+  { term: 'SMART', full: '具體、可測量、可達成、相關、有時限', en: 'Specific, Measurable, Achievable, Relevant, Time-bound', def: '用於制定演習目標及精進計畫改善行動的五項原則，確保目標具體可執行可追蹤。' },
+  { term: 'F/E', full: '促成者/評核官', en: 'Facilitator/Evaluator', def: '負責引導桌上演習討論並評核演習表現的人員，需具備豐富的引導經驗。' },
+  { term: 'C/E', full: '控制官/評核官', en: 'Controller/Evaluator', def: '操作型演習中負責控制演習進程並評核表現的人員。' },
+  { term: 'MOU', full: '合作備忘錄', en: 'Memorandum of Understanding', def: '機關間達成合作共識的書面協議，常用於確認演習或緊急應變時的資源支援責任。' },
+  { term: 'FSE', full: '全尺度演習', en: 'Full-Scale Exercise', def: '最複雜的演習類型，需實際部署人員與資源，在接近真實情境中測試整體應變能力。' },
+  { term: 'FE', full: '功能演習', en: 'Functional Exercise', def: '主要評核 EOC 等管理層級指揮控制功能的操作型演習，使用模擬站和 MSEL 控制演習進程。' },
+];
+
+function renderGlossary() {
+  const list = document.getElementById('glos-list');
+  list.innerHTML = glossaryData.map(g => `
+    <div class="glossary-item" data-search="${g.term.toLowerCase()} ${g.full.toLowerCase()} ${g.en.toLowerCase()} ${g.def.toLowerCase()}">
+      <h4>${g.term}　${g.full}</h4>
+      <div class="abbr">${g.en}</div>
+      <p>${g.def}</p>
+    </div>
+  `).join('');
+}
+
+function filterGlossary() {
+  const q = document.getElementById('glos-search').value.toLowerCase();
+  document.querySelectorAll('.glossary-item').forEach(el => {
+    el.classList.toggle('hidden', q && !el.dataset.search.includes(q));
+  });
+}
+
+// Init
+startQuiz();
+renderGlossary();
+</script>
+</body>
+</html>
